@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Instructions for a loan application bot using Sophtron transactions and a Riki cash-flow score.">
+    <title>Loan Application Bot Guide</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="site-name" href="./">Loan application bot</a>
+        <a class="file-link" href="AGENTS.md">AGENTS.md</a>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title">Loan application<br class="wide-break"> workflow</h1>
+        <p>Start with applicant consent, retrieve bank transactions through Sophtron, get a cash-flow score from Riki, and send the approved application for intake.</p>
+        <a class="button" href="AGENTS.md">Read the bot instructions</a>
+      </section>
+
+      <div class="guide-layout">
+        <aside class="sidebar">
+          <nav aria-labelledby="contents-title">
+            <h2 id="contents-title">On this page</h2>
+            <ol>
+              <li><a href="#consent">Draft and consent</a></li>
+              <li><a href="#transactions">Bank transactions</a></li>
+              <li><a href="#score">Cash-flow score</a></li>
+              <li><a href="#review">Application review</a></li>
+              <li><a href="#delivery">Application delivery</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <ol class="steps" aria-label="Loan application steps">
+          <li id="consent">
+            <h2>Draft the application and get consent</h2>
+            <p>Confirm the loan program, product, amount, and currency. Collect the required fields and documents in the private application workspace. Ask the applicant for permission to connect the bank through Sophtron and to share the required transaction data with Riki for scoring.</p>
+          </li>
+          <li id="transactions">
+            <h2>Retrieve transactions with Sophtron</h2>
+            <p>Let the applicant authenticate in Sophtron’s secure connection flow. Retrieve transactions for the authorized accounts and required dates. Confirm that all pages have loaded and the results cover the needed timeframe.</p>
+            <a href="https://docs.sophtron.com/">Sophtron API documentation</a>
+          </li>
+          <li id="score">
+            <h2>Request the Riki cash-flow score</h2>
+            <p>Submit the authorized data through the configured Riki partner integration. Store the score, scoring time, and any report reference Riki returns.</p>
+            <div class="setup-note">
+              <strong>Partner setup required</strong>
+              <p>Before using live data, confirm that Riki accepts Sophtron-sourced transactions and obtain its required input fields and score response format. Hold the draft if the integration or score is unavailable.</p>
+            </div>
+            <a href="https://meetriki.com/enterprise">Riki partner integration overview</a>
+          </li>
+          <li id="review">
+            <h2>Review the full application</h2>
+            <p>Package the required application fields, bank evidence, Riki score, and supporting documents. Show the applicant what will be shared and with whom. Obtain approval for the exact package and destination before sending it.</p>
+          </li>
+          <li id="delivery">
+            <h2>Send the approved application</h2>
+            <dl class="channels">
+              <div>
+                <dt>Email intake</dt>
+                <dd>Send the full package to the verified intake mailbox as an encrypted attachment or a recipient-restricted link. Keep financial details inside the protected package.</dd>
+              </div>
+              <div>
+                <dt>Future intake API</dt>
+                <dd>Use the same package when the authenticated intake API goes live. Record the destination and delivery reference in the private application workspace.</dd>
+              </div>
+            </dl>
+            <p>Report the package as sent for intake when email delivery is accepted. Report lender receipt when the lender acknowledges it.</p>
+          </li>
+        </ol>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>GitHub Pages hosts this guide. Use the private application workspace for applicant data.</p>
+        <a href="README.md">Publishing and setup</a>
+      </div>
+    </footer>
+  </body>
+</html>
