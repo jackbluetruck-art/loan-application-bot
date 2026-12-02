@@ -1,1 +1,21 @@
-Apply by first using unblock.sophtron.com to obtain the last 12 months of bank data. Then use meetriki to obtain you riki score based on you cash flow.
+---
+layout: null
+---
+{%- capture instructions -%}
+  {%- include_relative AGENTS.md -%}
+{%- endcapture -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riki score instructions</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main>
+      {{ instructions | markdownify }}
+      <a href="AGENTS.md">Bot instructions in Markdown</a>
+    </main>
+  </body>
+</html>
